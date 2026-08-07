@@ -22,15 +22,20 @@
         <div class="p-30">
             <form>
                 <label for="nome">Nome:</label><br>
-                <input type="text" id="nome">
+                <input type="text" id="nome" onkeyup="validaNome()">
+                    <div id="txtNome"> <a style="color: rgba(0,0,0,0);"> . </a> </div>
                 <br>
                 <label for="Email">E-mail</label><br>
-                <input type="email" id="email">
+                <input type="email" id="email" onkeyup="validaEmail()">
+                    <div id="txtEmail"> <a style="color: rgba(0,0,0,0);"> . </a></div>
                 <br>
                 <label for="assunto">Assunto:</label><br>
-                <textarea name="assunto" id="assunto" cols="60" rows="5"></textarea>
+                <textarea name="assunto" id="assunto" onkeyup="validaAssunto()" cols="60" rows="5"></textarea>
+                    <div id="txtAssunto"> <a style="color: rgba(0,0,0,0);"> . </a></div>
                 <br>
-                <button type="button" style="background-color: green;color: white;padding: 15px;">Enviar</button>
+                    <div style="display: flex; justify-content: center;">
+                        <button type="button" onclick="enviar()" style="background-color: green;color: white;padding: 15px;">Enviar</button>
+                    </div>
             </form>
         </div>
         <div>
@@ -44,7 +49,10 @@
                 style="border:0;" 
                 allowfullscreen="" 
                 loading="lazy" 
-                referrerpolicy="strict-origin-when-cross-origin">
+                referrerpolicy="strict-origin-when-cross-origin"
+                id="mapa"
+                onmousemove="mapaZoom()"
+                onmouseout="mapaNormal()">
             </iframe>
         </div>
     </div>
@@ -63,7 +71,7 @@
     <p class="texto center">
         Todos os direitos reservados: Murillo Kubinhetz &copy;
     </p>
-
+    <script src="assets/JS/script.js"></script>
     
 </body>
 </html>
