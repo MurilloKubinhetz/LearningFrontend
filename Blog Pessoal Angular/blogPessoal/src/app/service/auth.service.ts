@@ -14,7 +14,7 @@ export class AuthService {
     private http:HttpClient
   ) { }
   entrar(userLogin:UserLogin):Observable<UserLogin>{
-    return this.http.post<UserLogin>('http://localhost.8088/usuario/entrar',userLogin)
+    return this.http.post<UserLogin>('http://localhost:8088/usuario/logar',userLogin)
   }
   cadastrar(user:User):Observable<User>{
     return this.http.post<User>('http://localhost:8088/usuario/cadastrar',user)
