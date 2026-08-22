@@ -20,14 +20,15 @@ export class TemaComponent implements OnInit {
 
   ngOnInit(){
     window:scroll(0,0)
-    if(environment.Token=='')
+    if(environment.Token==''){
       this.router.navigate(['/entrar'])
+    }
     this.findAllTemas()
   }
 
   findAllTemas(){
     this.temaService.getAllTema().subscribe((resp:Tema[])=>{
-      this.listaTemas==resp
+      this.listaTemas=resp
     })
   }
 
@@ -36,7 +37,7 @@ export class TemaComponent implements OnInit {
       this.tema=resp
       alert("Tema cadastrado com sucesso!!!")
       this.tema=new Tema()
-      this.findAllTemas
+      this.findAllTemas()
     })
   }
 }
