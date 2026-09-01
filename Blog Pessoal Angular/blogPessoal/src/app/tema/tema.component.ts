@@ -10,7 +10,7 @@ import { TemaService } from '../service/tema.service';
   styleUrls: ['./tema.component.css']
 })
 export class TemaComponent implements OnInit {
-  tema:Tema = new Tema()
+    tema: Tema = new Tema()
   listaTemas: Tema[]
 
   constructor(
@@ -18,26 +18,31 @@ export class TemaComponent implements OnInit {
     private temaService: TemaService
   ) { }
 
-  ngOnInit(){
-    window:scroll(0,0)
-    if(environment.Token==''){
+  ngOnInit() {
+    window.scroll(0,0)
+    if(environment.Token == ''){
       this.router.navigate(['/entrar'])
     }
+
     this.findAllTemas()
+
   }
 
   findAllTemas(){
     this.temaService.getAllTema().subscribe((resp:Tema[])=>{
-      this.listaTemas=resp
+      this.listaTemas = resp
+      
     })
   }
 
   cadastrar(){
-    this.temaService.postTema(this.tema).subscribe((resp:Tema)=>{
-      this.tema=resp
-      alert("Tema cadastrado com sucesso!!!")
-      this.tema=new Tema()
+    this.temaService.postTema(this.tema).subscribe((resp: Tema)=>{
+      this.tema = resp
+      alert('Tema cadastrado com sucesso!!!')
+      this.tema = new Tema()
       this.findAllTemas()
     })
   }
+
+
 }
