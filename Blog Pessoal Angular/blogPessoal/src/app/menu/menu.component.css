@@ -7,3 +7,7 @@ a{
 .texto{
     color: chartreuse;
 }
+.foto{
+    width: 50px;
+    height: 50px;
+}
